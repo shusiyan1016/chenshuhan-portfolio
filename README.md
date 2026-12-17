@@ -2,7 +2,7 @@
 
 一个以昆虫王国与游戏化效率为主题的游戏策划作品集网站。
 
-在线预览：https://shusiyan1016.github.io/chenshuhan-portfolio/
+主站：https://chenshuhan.cloud/\nGitHub Pages 备用地址：https://shusiyan1016.github.io/chenshuhan-portfolio/
 
 ## 主要项目
 
