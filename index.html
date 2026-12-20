@@ -922,6 +922,10 @@ aside a.toc-sub.active:not(:first-of-type){background:transparent;box-shadow:non
  .sn-shot figcaption{font-size:11px}
  .sn-hero-actions .sn-btn{width:100%}
 }
+
+/* 给懒加载图片预留比例，避免图片载入后把下方章节顶走（页内跳转定位更准） */
+.sn-shot img,.sn-phone img{aspect-ratio:900/1600;height:auto;object-fit:cover}
+.sn-pdf-page img,.sn-pdf-card>a img{aspect-ratio:1280/720;height:auto;object-fit:cover}
 </style></head><body id="top">
 <header><div><a href="#top" class="brand">陈舒涵 · 游戏策划作品集</a><button id="menu" aria-expanded="false" aria-controls="nav">菜单</button>
 <nav id="nav" aria-label="主导航"><a href="#about" >关于我</a><a href="#projects" >项目实践</a><a href="#portfolio" >作品集</a><a href="#creative" >其他创作</a><a href="#contact" >联系方式</a></nav></div></header>
@@ -1022,40 +1026,81 @@ for(const a of links)a.dataset.anchor=a.hash.slice(1);if(links.length){
 }
 
 }
-const VIEWS_API='https://abacus.jasoncameron.dev/hit/chenshuhan-portfolio/views'
-const VIEWS_KEY='chenshuhan_portfolio_views'
+const VIEWS_FALLBACK = 'https://abacus.jasoncameron.dev/hit/chenshuhan-portfolio/views'
+const VIEWS_KEY = 'chenshuhan_portfolio_views'
 let viewsPromise
-function paintViews(n){
- const text=Number.isFinite(n)&&n>=0?n.toLocaleString('zh-CN'):'—'
- for(const el of document.querySelectorAll('[data-view-count]'))el.textContent=text
+function paintViews(n) {
+  const text = Number.isFinite(n) && n >= 0 ? n.toLocaleString('zh-CN') : '—'
+  for (const el of document.querySelectorAll('[data-view-count]')) el.textContent = text
 }
-function mountViewBar(){
- if(!document.querySelector('.viewbar')){
-  const bar=document.createElement('div')
-  bar.className='viewbar'
-  bar.setAttribute('role','region')
-  bar.setAttribute('aria-label','阅读浏览量')
-  bar.innerHTML='<div><span class="vb-left"><i class="vb-dot" aria-hidden="true"></i>CHEN SHUHAN · 作品集</span><span class="vb-right">阅读浏览量 <b data-view-count>···</b><span class="vb-unit">次</span></span></div>'
-  document.body.prepend(bar)
- }
- let cached=null
- try{cached=Number(localStorage.getItem(VIEWS_KEY));if(Number.isFinite(cached)&&cached>0)paintViews(cached)}catch{}
- if(!viewsPromise){
-  const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),6000)
-  viewsPromise=fetch(VIEWS_API,{cache:'no-store',signal:controller.signal})
-   .then(r=>{if(!r.ok)throw Error('views');return r.json()})
-   .then(d=>Number(d.value))
-   .catch(()=>null)
-   .finally(()=>clearTimeout(timer))
- }
- viewsPromise.then(n=>{
-  if(Number.isFinite(n)&&n>=0){
-   try{localStorage.setItem(VIEWS_KEY,String(n))}catch{}
-   paintViews(n)
-  }else if(cached==null)paintViews(null)
- })
+// 主计数：不蒜子（国内可达、JSONP，无 CORS 限制）；返回站点总 PV。
+function busuanziViews() {
+  return new Promise((resolve, reject) => {
+    const cb = 'cshViews_' + Math.random().toString(36).slice(2)
+    const script = document.createElement('script')
+    let done = false
+    const finish = (fn, value) => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      try { delete window[cb] } catch {}
+      script.remove()
+      fn(value)
+    }
+    const timer = setTimeout(() => finish(reject, new Error('views timeout')), 5000)
+    window[cb] = (data) => {
+      const n = Number(data?.site_pv)
+      finish(resolve, Number.isFinite(n) ? n : null)
+    }
+    script.onerror = () => finish(reject, new Error('views network'))
+    script.src = 'https://busuanzi.ibruce.info/busuanzi?jsonpCallback=' + cb
+    script.referrerPolicy = 'no-referrer-when-downgrade'
+    document.head.appendChild(script)
+  })
 }
+// 备用计数：Abacus；只在不蒜子失败时调用。
+function fallbackViews() {
+  return new Promise((resolve) => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 6000)
+    fetch(VIEWS_FALLBACK, { cache: 'no-store', signal: controller.signal })
+      .then((r) => { if (!r.ok) throw Error('views'); return r.json() })
+      .then((d) => resolve(Number(d.value)))
+      .catch(() => resolve(null))
+      .finally(() => clearTimeout(timer))
+  })
+}
+function loadViews() {
+  if (!viewsPromise) {
+    viewsPromise = busuanziViews()
+      .then((n) => (Number.isFinite(n) ? n : fallbackViews()))
+      .catch(() => fallbackViews())
+      .catch(() => null)
+  }
+  return viewsPromise
+}
+function mountViewBar() {
+  if (!document.querySelector('.viewbar')) {
+    const bar = document.createElement('div')
+    bar.className = 'viewbar'
+    bar.setAttribute('role', 'region')
+    bar.setAttribute('aria-label', '阅读浏览量')
+    bar.innerHTML = '<div><span class="vb-left"><i class="vb-dot" aria-hidden="true"></i>CHEN SHUHAN · 作品集</span><span class="vb-right">阅读浏览量 <b data-view-count>···</b><span class="vb-unit">次</span></span></div>'
+    document.body.prepend(bar)
+  }
+  let cached = null
+  try {
+    cached = Number(localStorage.getItem(VIEWS_KEY))
+    if (Number.isFinite(cached) && cached > 0) paintViews(cached)
+  } catch {}
+  loadViews().then((n) => {
+    if (Number.isFinite(n) && n >= 0) {
+      try { localStorage.setItem(VIEWS_KEY, String(n)) } catch {}
+      paintViews(n)
+    } else if (cached == null) paintViews(null)
+  })
+}
+
 
 // 项目专页：页内跳转与“复制完整指令”
 let snPromptText = null
@@ -1105,6 +1150,7 @@ document.addEventListener('click', async (e) => {
     }
   }
 });
+
 (function router(){
  const root='https://local.invalid/'
  let old='',controller

@@ -18,7 +18,8 @@
 - 内容：项目速览、创作起点、世界观与人物、系统与交互、人设写法与完整 AI 指令、故事拆解、PV 与作品集 PDF、体验指南。
 - 素材在 `assets/shunian/`：`pv.mp4`、`portfolio.pdf`、`ai-prompt.md`、`hero.webp`、封面、9 页 PDF 预览图 `pdf/page-01..09.webp`、8 张实机截图 `shots/*.webp`。
 - 首页作品集 02 卡片进入该专页，专页首屏按钮可直接打开线上试玩；AI 指令支持复制全文与下载 `.md`。
-- 修改页面源文件在工作区的 `demo/`（`body.html`、`styles.css`、`script.js`、`build-demo.mjs`），运行 `node demo/build-demo.mjs` 会把页面并入 `index.html` 并同步到 `portfolio-web`。注意构建脚本依赖未改动的首页 02 卡片标记，重复运行前先从 HEAD 恢复 `index.html`。
+- 页面源文件在工作区的 `demo/`（`body.html`、`styles.css`、`script.js`、`counter.js`、`build-demo.mjs`）。当前仓库的 `index.html` 已是合并结果；需要从源重新构建时，先取合并前基线 `bfeda08` 的 `index.html`，再运行 `node demo/build-demo.mjs`（脚本会把 02 卡片改为内链、并入专页、把顶部计数改为不蒜子主计数 + Abacus 备用，并同步到 `portfolio-web`）。
+- 顶部「阅读浏览量」：主计数用不蒜子（`busuanzi.ibruce.info`，JSONP），失败时回退 Abacus；最近一次数字缓存在 localStorage。
 
 ## 站点结构
 
