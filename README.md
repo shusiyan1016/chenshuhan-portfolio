@@ -26,7 +26,7 @@
 
 - `works/yuan.html`：完整专题版读者页，沿用 reader 版式与「导览目录」，收录 9 章 38 节、29 张图、9 张表；顶部和文末都有「下载专题版原文档（.docx）」按钮。
 - `assets/yuanyuan/`：29 张图（WebP，共约 1.1MB，按宽图 1600px / 立绘 700px 压缩）；`files/代号鸢_游戏文案与叙事设计拆解_陈舒涵_专题版.docx` 为原文档下载。
-- `works/research/index.html` 的《代号鸢》条目已改为「专题版 · 2026.12」，链接仍指向 `works/yuan.html?from=research`。
+- `works/research/index.html` 的《代号鸢》条目已改为「专题版 · 2026.12」，链接仍指向 `works/yuan.html?from=research`。游戏拆解分类现在只保留这一项；原《乙女游戏剧情拆解与玩家反馈》条目、页面及入口链接已移除。首页 01「游戏拆解」卡片小字改为「《代号鸢》游戏文案与叙事设计拆解 · 专题版」，不再显示「进行中」与「乙女剧情解读」。
 - 源文件在工作区的 `portfolio-study/yuanyuan-page/`：`build_yuan.py`（docx → 图片 + `yuan-body.html`）、`apply_yuan.mjs`（并入页面、更新分类与下载文件）、`yuan-body.html`。
 
 ## 随笔/二创
