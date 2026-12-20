@@ -22,6 +22,13 @@
 - 页面源文件在工作区的 `portfolio-study/shunian-page/`（`body.html`、`styles.css`、`counter.js`、`story-script.html`、`build-demo.mjs`、`make_story.mjs`、`apply-essay.mjs`、`essay-body.html`、`writing-body.html`）。当前仓库的 `index.html` 已是合并结果；需要从源重新构建时，先取合并前基线 `bfeda08` 的 `index.html`，再依次运行 `node portfolio-study/shunian-page/build-demo.mjs` 与 `node portfolio-study/shunian-page/apply-essay.mjs`（脚本会把 02 卡片改为内链、并入专页、把顶部计数改为不蒜子主计数 + Abacus 备用，并同步到 `portfolio-web`）。
 - 顶部「阅读浏览量」：主计数用不蒜子（`busuanzi.ibruce.info`，JSONP），失败时回退 Abacus；最近一次数字缓存在 localStorage。
 
+## 游戏拆解 / 《代号鸢》专题
+
+- `works/yuan.html`：完整专题版读者页，沿用 reader 版式与「导览目录」，收录 9 章 38 节、29 张图、9 张表；顶部和文末都有「下载专题版原文档（.docx）」按钮。
+- `assets/yuanyuan/`：29 张图（WebP，共约 1.1MB，按宽图 1600px / 立绘 700px 压缩）；`files/代号鸢_游戏文案与叙事设计拆解_陈舒涵_专题版.docx` 为原文档下载。
+- `works/research/index.html` 的《代号鸢》条目已改为「专题版 · 2026.12」，链接仍指向 `works/yuan.html?from=research`。
+- 源文件在工作区的 `portfolio-study/yuanyuan-page/`：`build_yuan.py`（docx → 图片 + `yuan-body.html`）、`apply_yuan.mjs`（并入页面、更新分类与下载文件）、`yuan-body.html`。
+
 ## 随笔/二创
 
 - `works/writing/index.html`：分类页，列出二创随笔《如流星划过》。
