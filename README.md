@@ -15,11 +15,17 @@
 
 `works/shunian/index.html` 是作品集里的项目专页（单页路由 `#/works/shunian/index.html`）：
 
-- 内容：项目速览、创作起点、世界观与人物、系统与交互、人设写法与完整 AI 指令、故事拆解、PV 与作品集 PDF、体验指南。
-- 素材在 `assets/shunian/`：`pv.mp4`、`portfolio.pdf`、`ai-prompt.md`、`hero.webp`、封面、9 页 PDF 预览图 `pdf/page-01..09.webp`、8 张实机截图 `shots/*.webp`。
-- 首页作品集 02 卡片进入该专页，专页首屏按钮可直接打开线上试玩；AI 指令支持复制全文与下载 `.md`。
-- 页面源文件在工作区的 `portfolio-study/shunian-page/`（`body.html`、`styles.css`、`script.js`、`counter.js`、`build-demo.mjs`）。当前仓库的 `index.html` 已是合并结果；需要从源重新构建时，先取合并前基线 `bfeda08` 的 `index.html`，再运行 `node portfolio-study/shunian-page/build-demo.mjs`（脚本会把 02 卡片改为内链、并入专页、把顶部计数改为不蒜子主计数 + Abacus 备用，并同步到 `portfolio-web`）。
+- 版式沿用作品集既有的 reader / article 模板：左侧「导览目录」、正文标题层级、黄色标签、黑线分隔、图片放大弹层；不再使用单独设计的深色首屏。
+- 内容：项目速览、创作起点、世界观与人物、系统与交互、人设写法、完整 AI 角色指令（可展开阅读）、一把伞的距离（三次选择 + 剧情全文可展开阅读）、PV 与作品集 PDF、体验指南与版本。
+- 素材在 `assets/shunian/`：`pv.mp4`、`portfolio.pdf`、`ai-prompt.md`、PV 封面 `pv-cover.webp`、9 页 PDF 预览图 `pdf/page-01..09.webp`、8 张实机截图 `shots/*.webp`。
+- 首页作品集 02 卡片进入该专页，专页首屏按钮可直接打开线上试玩；完整 AI 指令与剧情全文都使用同一套黄色「展开阅读」按钮，展开后为可滚动阅读框。
+- 页面源文件在工作区的 `portfolio-study/shunian-page/`（`body.html`、`styles.css`、`counter.js`、`story-script.html`、`build-demo.mjs`、`make_story.mjs`、`apply-essay.mjs`、`essay-body.html`、`writing-body.html`）。当前仓库的 `index.html` 已是合并结果；需要从源重新构建时，先取合并前基线 `bfeda08` 的 `index.html`，再依次运行 `node portfolio-study/shunian-page/build-demo.mjs` 与 `node portfolio-study/shunian-page/apply-essay.mjs`（脚本会把 02 卡片改为内链、并入专页、把顶部计数改为不蒜子主计数 + Abacus 备用，并同步到 `portfolio-web`）。
 - 顶部「阅读浏览量」：主计数用不蒜子（`busuanzi.ibruce.info`，JSONP），失败时回退 Abacus；最近一次数字缓存在 localStorage。
+
+## 随笔/二创
+
+- `works/writing/index.html`：分类页，列出二创随笔《如流星划过》。
+- `works/ruxing.html`：读者页（带导览目录），收录从图片提取的《恋与深空》沈星回「国王卡」二创随笔全文，约 1,834 字；`essay-body.html` 是可编辑源文件。
 
 ## 站点结构
 
