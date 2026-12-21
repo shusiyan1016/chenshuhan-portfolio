@@ -16,7 +16,7 @@
 - `works/narrative/index.html`（世界观设计）已加入《愿境》条目。
 - `works/yuanjing.html` 是读者页：三大部分、十章，收录源文档全部正文；两张表改为卡片式表格。
 - 页面视觉与作品集统一为黑白黄蓝体系：真实场景图嵌入 04 玩家视角、05 回应者、07 高维管理局与五个单元故事；关键句和单元故事开场白使用引号加重框（`yj-pull` / `yj-story-question`）。
-- 封面与封底按六张图中「倒数第六张」作为固定封面，后五张在右侧自动轮播；轮播逻辑在 `portfolio-study/yuanjing-carousel.js`。
+- 封面与封底按六张图中「倒数第六张」作为第一行大图；其余五张在第二行横向滚动，点击缩略图可放大。
 - `assets/yuanjing/` 保存 `cover.webp`、`back-01…05.webp`、`bureau.webp`、`responder.webp`、`reality.webp`、`hero.webp`、`story-*.webp` 与 3 张设定图。
 
 ## 阅读浏览统计
