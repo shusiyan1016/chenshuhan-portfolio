@@ -40,6 +40,18 @@ const skip=request=>{
   !!request.cf?.botManagement?.verifiedBot
 }
 const chinaDate=timestamp=>new Date((timestamp+28800)*1000).toISOString().slice(0,10)
+// Some static HTML files declare their charset after a large inline script.
+// Deliver an explicit charset so browsers parse those bytes as UTF-8 every time.
+function htmlUtf8(response){
+ const type=response.headers.get('Content-Type')||''
+ if(response.status!==200||!/^text\/html(?:;|$)/i.test(type)||/charset=/i.test(type))return response
+ const headers=new Headers(response.headers)
+ headers.set('Content-Type','text/html; charset=utf-8')
+ return new Response(response.body,{status:response.status,statusText:response.statusText,headers})
+}
+async function assetResponse(request,env){
+ return htmlUtf8(await env.ASSETS.fetch(request))
+}
 async function readDay(db,day){
  const iso=day+'T00:00:00Z'
  if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(day)||!Number.isFinite(Date.parse(iso))||
@@ -109,7 +121,7 @@ async function processVisit(request,env){
  // Retired legacy route. Never forward a stale tab's write or return index.html here.
  if(url.pathname==='/api/reads')return json(null,410)
  if(clips.has(url.pathname))return clipResponse(request,env)
- if(url.pathname!==PATH)return env.ASSETS.fetch(request)
+ if(url.pathname!==PATH)return assetResponse(request,env)
  if(url.origin!==ORIGIN||env.VISITS_ENABLED!=='production-v41-s1'||!env.READS)return json(null,404)
  if(request.method!=='GET'&&request.method!=='POST')return json(null,405)
  const db=env.READS
