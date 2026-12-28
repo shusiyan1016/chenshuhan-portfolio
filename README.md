@@ -2,7 +2,9 @@
 
 一个以昆虫王国与游戏化效率为主题的游戏策划作品集网站。
 
-主站：https://chenshuhan.cloud/\nGitHub Pages 备用地址：https://shusiyan1016.github.io/chenshuhan-portfolio/
+主站：https://chenshuhan.cloud/
+
+GitHub Pages 备用地址：https://shusiyan1016.github.io/chenshuhan-portfolio/
 
 ## 主要项目
 
@@ -19,11 +21,11 @@
 - 封面与封底按六张图中「倒数第六张」作为第一行大图；其余五张在第二行横向滚动，点击缩略图可放大。
 - `assets/yuanjing/` 保存 `cover.webp`、`back-01…05.webp`、`bureau.webp`、`responder.webp`、`reality.webp`、`hero.webp`、`story-*.webp` 与 3 张设定图。
 
-## 阅读浏览统计
+## 新站会话
 
-- 顶部暗色栏的「阅读浏览量」可点击，打开「阅读浏览记录」：累计阅读、最近 7 天每日次数，以及任选一天的每 2 小时时段次数。
-- 累计量来自不蒜子；每日 / 时段明细由 Abacus 计数，每次页面渲染记 1 次，按北京时间统计，只记录次数与时间，不采集访客身份。
-- 源文件：`portfolio-study/reading-stats.js`、`reading-stats.css`，以脚本和样式形式嵌入 `index.html`。
+- 右上角的眼睛只显示新站会话。打开明细可按北京时间查看最近七天和选定日期的两小时分布。自上次有效活动起未满 30 分钟，刷新、返回或站内跳转不会多计。
+- 会话统计只在正式主域、服务器开关和 D1 绑定均有效时启用。预览、离线文件及 GitHub Pages 不计数。不可用时显示「—」。
+- 旧站不蒜子 site_pv 如有经核验的最终快照，只在明细里单列并标注时间。旧页面浏览量和新会话绝不相加。
 
 ## 02 / 《今天也很黏人》demo 项目专页
 
@@ -34,7 +36,7 @@
 - 素材在 `assets/shunian/`：`pv.mp4`、`portfolio.pdf`、`ai-prompt.md`、PV 封面 `pv-cover.webp`、9 页 PDF 预览图 `pdf/page-01..09.webp`、8 张实机截图 `shots/*.webp`。
 - 首页作品集 02 卡片进入该专页，专页首屏按钮可直接打开线上试玩；完整 AI 指令与剧情全文都使用同一套黄色「展开阅读」按钮，展开后为可滚动阅读框。
 - 页面源文件在工作区的 `portfolio-study/shunian-page/`（`body.html`、`styles.css`、`counter.js`、`story-script.html`、`build-demo.mjs`、`make_story.mjs`、`apply-essay.mjs`、`essay-body.html`、`writing-body.html`）。当前仓库的 `index.html` 已是合并结果；需要从源重新构建时，先取合并前基线 `bfeda08` 的 `index.html`，再依次运行 `node portfolio-study/shunian-page/build-demo.mjs` 与 `node portfolio-study/shunian-page/apply-essay.mjs`（脚本会把 02 卡片改为内链、并入专页、把顶部计数改为不蒜子主计数 + Abacus 备用，并同步到 `portfolio-web`）。
-- 顶部「阅读浏览量」：主计数用不蒜子（`busuanzi.ibruce.info`，JSONP），失败时回退 Abacus；最近一次数字缓存在 localStorage。
+- 上述旧版构建流程只供历史追溯。当前统计使用新站会话，见上方说明。
 
 ## 游戏拆解 / 《代号鸢》专题
 

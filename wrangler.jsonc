@@ -1,0 +1,28 @@
+{
+  "name": "chenshuhan-portfolio",
+  "main": "./_worker.js",
+  "compatibility_date": "2026-04-01",
+  "send_metrics": false,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": [
+      "/api/*",
+      "/assets/main/57f2f736c724d79c5384.mp4",
+      "/assets/main/76ecad0400ff953436f4.mp4",
+      "/assets/main/80d5a63703c9b0605a41.mp4",
+      "/assets/shunian/pv.mp4"
+    ]
+  },
+  "vars": {
+    "VISITS_ENABLED": "production-v41-s1"
+  },
+  "d1_databases": [
+    {
+      "binding": "READS",
+      "database_name": "chenshuhan-portfolio-reads"
+    }
+  ]
+}

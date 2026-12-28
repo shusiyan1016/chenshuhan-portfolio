@@ -1,0 +1,19 @@
+# This repository also hosts a GitHub Pages mirror.
+# Publish only the site entry, its session client, media, demo, downloads and font licenses.
+/*
+!/index.html
+!/visits-v411-s1.71a64335cf85.js
+!/assets/
+!/csh/
+!/demo/
+!/files/
+!/licenses/
+**/.*
+**/*.map
+**/*.log
+**/node_modules/
+**/*.sql
+**/*.patch
+**/*.pem
+**/*.key
+**/*.env
