@@ -10,6 +10,7 @@
     "not_found_handling": "none",
     "run_worker_first": [
       "/api/*",
+      "/demo/*",
       "/assets/main/57f2f736c724d79c5384.mp4",
       "/assets/main/76ecad0400ff953436f4.mp4",
       "/assets/main/80d5a63703c9b0605a41.mp4",
